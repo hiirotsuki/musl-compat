@@ -7,7 +7,6 @@ prefix          ?=/usr/local
 exec_prefix     ?=$(prefix)
 bindir          ?=$(exec_prefix)/bin
 includedir      ?=$(exec_prefix)/include
-libdir          ?=$(exec_prefix)/lib
 datarootdir     ?=$(prefix)/share
 datadir         ?=$(datarootdir)
 docdir          ?=$(datarootdir)/doc/musl-compat-$(VERSION)
@@ -17,7 +16,6 @@ BINS            := $(notdir $(basename $(wildcard $(topdir)/bin/*.c)))
 BINS_SH         := $(notdir $(basename $(basename $(wildcard $(topdir)/bin/*.sh.in))))
 INCLUDES        := $(shell find "$(topdir)/include" -type f -name '*.h')
 INCLUDES        := $(INCLUDES:$(topdir)/include/%=%)
-LIBS            := $(notdir $(wildcard $(topdir)/lib/*.a))
 
 VERSION         =5
 
@@ -36,10 +34,7 @@ $(DESTDIR)$(bindir)/%: $(topdir)/bin/$(notdir %)
 $(DESTDIR)$(includedir)/%: $(topdir)/include/$(notdir %)
 	install -D -m 644 "$<" "$@"
 
-$(DESTDIR)$(libdir)/%: $(topdir)/lib/$(notdir %)
-	install -D -m 755 "$<" "$@"
-
-install: $(foreach b,$(BINS),$(DESTDIR)$(bindir)/$(b).o) $(foreach b,$(BINS_SH),$(DESTDIR)$(bindir)/$(b).sh) $(foreach i,$(INCLUDES),$(DESTDIR)$(includedir)/$(i)) $(foreach l,$(LIBS),$(DESTDIR)$(libdir)/$(l))
+install: $(foreach b,$(BINS),$(DESTDIR)$(bindir)/$(b).o) $(foreach b,$(BINS_SH),$(DESTDIR)$(bindir)/$(b).sh) $(foreach i,$(INCLUDES),$(DESTDIR)$(includedir)/$(i))
 	ln -s locale.h $(DESTDIR)$(includedir)/xlocale.h
 
 clean:
