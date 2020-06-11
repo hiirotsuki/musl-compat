@@ -35,7 +35,6 @@ $(DESTDIR)$(includedir)/%: $(topdir)/include/$(notdir %)
 	install -D -m 644 "$<" "$@"
 
 install: $(foreach b,$(BINS),$(DESTDIR)$(bindir)/$(b).o) $(foreach b,$(BINS_SH),$(DESTDIR)$(bindir)/$(b).sh) $(foreach i,$(INCLUDES),$(DESTDIR)$(includedir)/$(i))
-	ln -s locale.h $(DESTDIR)$(includedir)/xlocale.h
 
 clean:
 	rm -rf $(foreach b,$(BINS),$(topdir)/bin/$(b).o) $(foreach b,$(BINS_SH),$(topdir)/bin/$(b).sh)
