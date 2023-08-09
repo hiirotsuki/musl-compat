@@ -22,3 +22,7 @@
 # define __THROW
 # define __NTH(fct)     fct
 #endif
+
+#ifndef __RCSID
+#define __RCSID(x)
+#endif
