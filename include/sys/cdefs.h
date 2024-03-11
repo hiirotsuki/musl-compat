@@ -26,3 +26,7 @@
 #ifndef __RCSID
 #define __RCSID(x)
 #endif
+
+#ifndef __COPYRIGHT
+#define __COPYRIGHT(x)
+#endif
