@@ -21,9 +21,6 @@ Some of these things are taken from Alpine Linux's musl package.
 - `include/sys/queue.h`
 - `include/sys/tree.h`
 
-### GNU General Public License, v2 or later
-- `iconv.c`
-
 ## Related
 
 - [musl-fts](https://github.com/pullmoll/musl-fts)
